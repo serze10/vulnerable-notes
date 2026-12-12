@@ -1,0 +1,25 @@
+<!doctype html>
+<html><body>
+  <h1>Notes</h1>
+  <p><a href="{% url 'logout' %}">Logout</a></p>
+
+  <form method="post">{% csrf_token %}
+    <input name="title" placeholder="Title" required>
+    <textarea name="content" placeholder="Content"></textarea>
+    <textarea name="secret" placeholder="Secret"></textarea>
+    <button type="submit">Create note</button>
+  </form>
+
+  <form method="post">{% csrf_token %}
+    <input name="search" value="{{ search }}" placeholder="Search by title">
+    <button type="submit">Search</button>
+  </form>
+
+  <ul>
+  {% for note in notes %}
+    <li><a href="{% url 'note_detail' note.id %}">{{ note.title }}</a></li>
+  {% empty %}
+    <li>No notes found.</li>
+  {% endfor %}
+  </ul>
+</body></html>
